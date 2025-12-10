@@ -64,14 +64,20 @@
 			flex: 1;
 			background: url('{{ asset('assets/images/admin-login-bg.jpg') }}') center/cover no-repeat;
 			position: relative;
+            z-index:11;
+            align-content: center;
+            text-align: center;
 		}
 
 		.auth-right::before {
 			content: "";
 			position: absolute;
 			inset: 0;
-			background: rgba(102, 126, 234, 0.6);
 		}
+        .auth-right img{
+            position: relative;
+            z-index: 1111;
+        }
 
 		.form-label {
 			font-weight: 500;
@@ -122,13 +128,12 @@
 		<div class="auth-card">
             <!-- Right Side (Image) -->
 			<div class="auth-right">
-				<img src="{{ asset('assets/images/icons/user-interface.png') }}" alt="">
+				<img src="{{ asset('assets/images/icons/tri.png') }}" alt="">
 			</div>
 			<!-- Left Side (Form) -->
 			<div class="auth-left">
 				<div class="mb-4 text-center">
-					<h2>Admin Panel Login</h2>
-					<p class="text-muted">Access your admin dashboard</p>
+					<img width="320" height="100" src="{{ getSettingValue('web_logo') ? asset('uploads').'/'.getSettingValue('web_logo') : 'No Image' }}" alt="">
 				</div>
 
 				<form method="POST" action="{{ route('login') }}">

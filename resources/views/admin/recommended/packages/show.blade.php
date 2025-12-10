@@ -47,7 +47,7 @@
                     <div class="card-body">
                         <!-- Service Type -->
                         <div class="mb-4">
-                            <h6 class="text-muted mb-2">Service Type</h6>
+                            <h6 class="mb-2 text-muted">Service Type</h6>
                             <p class="fs-5">{{ $package->serviceType ? $package->serviceType->name : '-' }}</p>
                         </div>
 
@@ -93,7 +93,7 @@
                 <!-- Package Summary -->
                 <div class="card">
                     <div class="card-header">
-                        <h5 class="card-title mb-0">Package Summary</h5>
+                        <h5 class="mb-0 card-title">Package Summary</h5>
                     </div>
                     <div class="card-body">
                         <div class="mb-3">
@@ -153,15 +153,15 @@
                 <!-- Actions -->
                 <div class="card">
                     <div class="card-header">
-                        <h5 class="card-title mb-0">Actions</h5>
+                        <h5 class="mb-0 card-title">Actions</h5>
                     </div>
                     <div class="card-body">
                         <a href="{{ route('customer-service-packages.edit', $package->id) }}"
-                           class="btn btn-primary w-100 mb-2">
+                           class="mb-2 btn btn-primary w-100">
                             <i class="bx bx-edit me-1"></i>Edit Package
                         </a>
 
-                        <button type="button" class="btn btn-success w-100 mb-2" id="select-package-btn">
+                        <button type="button" class="mb-2 btn btn-success bg-success w-100" id="select-package-btn">
                             <i class="bx bx-check-circle me-1"></i>Select This Package
                         </button>
 
@@ -169,7 +169,7 @@
                               method="POST" id="delete-form">
                             @csrf
                             @method('DELETE')
-                            <button type="button" class="btn btn-danger w-100" id="delete-btn">
+                            <button type="button" class="btn btn-danger bg-danger w-100" id="delete-btn">
                                 <i class="bx bx-trash me-1"></i>Delete Package
                             </button>
                         </form>

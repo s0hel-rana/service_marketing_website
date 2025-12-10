@@ -57,11 +57,7 @@ class CustomerServicesController extends Controller
                     return view('admin.recommended.services.action', compact('row'))->render();
                 })
                 ->addColumn('status', function ($row) {
-                    $checked = $row->status == 'active' ? 'checked' : '';
-                    return '<div class="form-check form-switch">
-                                <input class="form-check-input status-toggle" type="checkbox"
-                                data-id="' . $row->id . '" ' . $checked . '>
-                            </div>';
+                    return showStatus($row->status);
                 })
                 ->addColumn('created_at', function ($row) {
                     return view('common.created_at', compact('row'))->render();

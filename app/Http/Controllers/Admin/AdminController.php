@@ -55,8 +55,7 @@ class AdminController extends Controller
             $validated['mobile'] = $validated['mobile'];
         }
         $adminProfile->update($validated);
-        toastr()->success('Profile updated successfully!');
-        return redirect()->route('profile');
+        return redirect()->route('profile')->with('success', 'Profile updated successfully!');
     }
     public function contactIndex()
     {

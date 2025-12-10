@@ -14,7 +14,7 @@ class CaseStudyController extends Controller
     {
         $faqs = \App\Models\Faq::where('status', 'active')->get();
         $testimonials = \App\Models\Testimonial::where('status', 'active')->get();
-        $categories = \App\Models\Category::with('casestudies')->where('status',1)->get();
+        $categories = \App\Models\Category::with('casestudies')->get();
         return view('frontend.case_study.index',compact('categories','faqs','testimonials'));
     }
 

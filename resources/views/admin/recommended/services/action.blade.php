@@ -1,4 +1,4 @@
-<div class="btn-group btn-group-sm" role="group">
+<div class="gap-1 btn-group btn-group-sm" role="group">
     {{-- View Button --}}
     <a href="{{ route('customer-services.show', encrypt($row->id)) }}"
        class="btn btn-info"

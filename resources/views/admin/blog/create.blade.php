@@ -51,13 +51,13 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-6">
+                                    {{-- <div class="col-md-6">
                                         <div class="mb-3">
                                             <label for="intro"
                                                 class="form-label">Intro</label>
                                                 <textarea name="intro" class="form-control" id="" cols="3" rows="2">{{ old('intro') }}</textarea>
                                         </div>
-                                    </div>
+                                    </div> --}}
                                     <div class="col-md-6">
                                         <div class="mb-3">
                                             <label for="tag"

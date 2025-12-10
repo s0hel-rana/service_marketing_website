@@ -19,10 +19,10 @@ class BlogController extends Controller
             $blogs = Blog::latest();
             return DataTables::of($blogs)
                 ->addIndexColumn()
-                ->editColumn('intro', function ($row) {
-                    return strlen(strip_tags($row->intro)) > 30
-                        ? substr(strip_tags($row->intro), 0, 30) . '...'
-                        : strip_tags($row->intro);
+                ->editColumn('title', function ($row) {
+                    return strlen(strip_tags($row->title)) > 40
+                        ? substr(strip_tags($row->title), 0, 40) . '...'
+                        : strip_tags($row->title);
                 })
                 ->addColumn('image', function ($row) {
                     return '<img src="' . asset($row->image) . '" width="100px" height="100px">';
@@ -36,7 +36,7 @@ class BlogController extends Controller
                 ->addColumn('created_at', function ($row) {
                     return view('common.created_at',compact('row'));
                 })
-                ->rawColumns(['status','intro','image','action','created_at'])
+                ->rawColumns(['title','status','image','action','created_at'])
                 ->make(true);
         }
 
