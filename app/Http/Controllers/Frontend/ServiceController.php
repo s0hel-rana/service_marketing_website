@@ -11,7 +11,11 @@ class ServiceController extends Controller
     public function index()
     {
         $faqs = \App\Models\Faq::where('status', 'active')->get();
-        $serviceCategories = \App\Models\ServiceCategory::with('services')->where('status', 'active')->get();
+        $serviceCategories = \App\Models\ServiceCategory::with(['services' => function($query) {
+        $query->where('status', 'active');
+    }])
+    ->where('status', 'active')
+    ->get();
         return view('frontend.service.index', compact('serviceCategories','faqs'));
     }
 

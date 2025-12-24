@@ -15,14 +15,72 @@
 
                                         <li><a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">About Us</a>
                                         </li>
-                                        <li>
+                                        @php
+                                            use Illuminate\Support\Str;
+
+                                            // Current slug: customer-profiles/{slug}
+                                            $currentSlug = request()->segment(2);
+
+                                            // Get active service types
+                                            $menuServiceTypes = \App\Models\CustomerServiceType::where('status', 1)->get();
+                                        @endphp
+
+                                        <li class="menu-item {{ request()->routeIs('service-customers') || request()->is('customer-profiles/*') ? 'active' : '' }}">
+
+                                            <!-- Parent Menu -->
                                             <a href="{{ route('service-customers') }}"
-                                                class="{{ request()->routeIs('service-customers') ? 'active' : '' }}">Services
-                                                by Customer Type</a>
+                                            class="{{ request()->routeIs('service-customers') || request()->is('customer-profiles/*') ? 'active' : '' }}">
+                                                Customer Profiles
+                                            </a>
+
+                                            <!-- Sub Menu -->
                                             <div class="sub-menu-bar">
                                                 <div class="menu-grid">
-                                                    <!-- OPTION 3: Direct Query (Not Recommended) -->
-                                                    <!-- Only use if you can't create helper file -->
+
+                                                    <ul class="sub-menu">
+                                                        @foreach ($menuServiceTypes as $serviceType)
+                                                            <li>
+                                                                <a href="{{ url('customer-profiles/'.$serviceType->slug) }}"
+                                                                class="{{ $currentSlug === $serviceType->slug ? 'active' : '' }}">
+
+                                                                    <span>{{ $serviceType->name }}</span>
+
+                                                                    @if ($serviceType->description)
+                                                                        <p class="link_text">
+                                                                            {{ Str::limit($serviceType->description, 50) }}
+                                                                        </p>
+                                                                    @endif
+                                                                </a>
+                                                            </li>
+                                                        @endforeach
+                                                    </ul>
+
+                                                    <!-- Left Featured Block -->
+                                                    <a href="javascript:void(0);" class="menu-left-wrapper">
+                                                        <div class="menu-left-item">
+                                                            <div class="d-flex justify-content-between align-items-center">
+                                                                <h6 class="menu-title">Our Latest Work</h6>
+                                                                <p><i class="fas fa-arrow-right"></i></p>
+                                                            </div>
+                                                            <p>
+                                                                Lorem ipsum, dolor sit amet consectetur adipisicing elit.
+                                                                Nisi, repudiandae.
+                                                            </p>
+                                                        </div>
+
+                                                        <div class="menu-left-img">
+                                                            <img src="{{ asset('frontend/assets/img/nav1.png') }}" alt="Latest Work">
+                                                        </div>
+                                                    </a>
+
+                                                </div>
+                                            </div>
+                                        </li>
+                                        {{-- <li>
+                                            <a href="{{ route('service-customers') }}"
+                                                class="{{ request()->routeIs('service-customers') ? 'active' : '' }}">Customer Profiles</a>
+                                            <div class="sub-menu-bar">
+                                                <div class="menu-grid">
                                                     <ul class="sub-menu">
                                                         @php
                                                             $menuServiceTypes = \App\Models\CustomerServiceType::where(
@@ -33,7 +91,7 @@
 
                                                         @foreach ($menuServiceTypes as $serviceType)
                                                             <li>
-                                                                <a href="/customer-service/{{ $serviceType->slug }}">
+                                                                <a href="/customer-profiles/{{ $serviceType->slug }}">
                                                                     <span>{{ $serviceType->name }}</span>
                                                                     @if ($serviceType->description)
                                                                         <p class="link_text">
@@ -44,7 +102,7 @@
                                                             </li>
                                                         @endforeach
                                                     </ul>
-                                                    <a href="#" class="menu-left-wrapper">
+                                                    <a href="javascript:void(0);" class="menu-left-wrapper">
                                                         <div class="menu-left-item">
                                                             <div
                                                                 class="d-flex justify-content-between align-items-center">
@@ -62,34 +120,9 @@
                                                     </a>
                                                 </div>
                                             </div>
-                                        </li>
+                                        </li> --}}
                                         <li>
                                             <a href="{{ route('service') }}" class="{{ request()->routeIs('service') ? 'active' : '' }}">Services</a>
-                                            {{-- <div class="sub-menu-bar">
-                                                <div class="menu-grid">
-                                                    <ul class="sub-menu">
-                                                        @php
-                                                            $menuServiceCategories = \App\Models\ServiceCategory::where(
-                                                                'status',
-                                                                1,
-                                                            )->get();
-                                                        @endphp
-
-                                                        @foreach ($menuServiceCategories as $category)
-                                                            <li>
-                                                                <a href="{{ $category->slug }}">
-                                                                    <span>{{ $category->name }}</span>
-                                                                </a>
-                                                            </li>
-                                                        @endforeach
-
-                                                        <li><a href="partner-details.html">Service Provider</a> </li>
-                                                        <li><a href="partner-details.html">Start Up</a></li>
-                                                        <li><a href="partner-details.html">Small SME </a></li>
-                                                        <li><a href="partner-details.html">Large SME</a></li>
-                                                    </ul>
-                                                </div>
-                                            </div> --}}
                                         </li>
                                         <li><a href="{{ route('package') }}" class="{{ request()->routeIs('package') ? 'active' : '' }}">Packages</a>
                                         </li>
@@ -97,6 +130,7 @@
                                         </li>
                                         <li><a href="{{ route('blog')}}" class="{{ request()->routeIs('blog') ? 'active' : '' }}">Blog</a>
                                         </li>
+                                        <li class="hire-xl-none"><a href="{{ route('contact') }}">Hire Us</a> </li>
                                     </ul>
                                 </nav>
                             </div>

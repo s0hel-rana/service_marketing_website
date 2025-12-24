@@ -1,4 +1,41 @@
 @extends('frontend.layouts')
+@section('title', "Grow Your Brand with GenZ Marketing's Full Digital Marketing Solutions")
+@section('metas')
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="title" content="Grow Your Brand with GenZ Marketing's Full Digital Marketing Solutions">
+    <meta name="description" content="Grow Your Business with LinkedIn Lead Generation, Social Selling, and Digital Marketing! Expert Strategies for Coaches, Consultants, and B2B Success">
+    <meta name="keywords" content="LinkedIn Lead Generation Services, Social Selling Experts, Digital Marketing for Business Growth, Customized Marketing Campaigns, Targeted Content Marketing Strategies, Best LinkedIn Marketing Services for Small Businesses,  How to Create Effective Social Selling Campaigns, PR and Communication Services for Startups, Cold Email Marketing Solutions for B2B Companies, Affordable Digital Marketing for Local Businesses, LinkedIn Marketing for Coaches and Consultants, Social Media Management for Brand Growth, Cold Email Campaigns for Lead Generation, Content Writing Services for Digital Branding">
+    <meta name="author" content="Dr-Shah Siddiqui ">
+    <meta name="copyright" content="Gen Z Marketing">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="10 days">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Genz Marketing">
+    <meta name="twitter:site" content="https://newsite.genzmarketing.xyz/">
+    <meta name="twitter:description" content="Grow Your Business with LinkedIn Lead Generation, Social Selling, and Digital Marketing! Expert Strategies for Coaches, Consultants, and B2B Success">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Grow Your Brand with GenZ Marketing's Full Digital Marketing Solutions">
+    <meta property="og:url" content="https://newsite.genzmarketing.xyz/">
+    <meta property="og:image" content="">
+    <meta property="og:description" content="Grow Your Business with LinkedIn Lead Generation, Social Selling, and Digital Marketing! Expert Strategies for Coaches, Consultants, and B2B Success">
+    <link rel="canonical" href="https://newsite.genzmarketing.xyz/">
+
+
+@endsection
+@section('src-console')
+<meta name="google-site-verification" content="dMEt3kEWSD5_dBQJpoKWjYv61IvU5pG03zpn5kaq4s0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SHNP3EDNPR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SHNP3EDNPR');
+</script>
+@endsection
 @section('content')
 <section class="banner-area home-banner">
         <div class="container">
@@ -29,7 +66,9 @@
                                     <div class="mt-0 ratting-top">
                                          @foreach ($reviews as $review)
                                         <div class="ratting-content">
-                                            <img src="{{ asset($review->image) }}" alt="google">
+                                            <a href="{{ $review->review_link }}" target="_blank">
+                                                <img src="{{ asset($review->image) }}" alt="google">
+                                            </a>
                                         </div>
                                         @endforeach
                                     </div>
@@ -56,7 +95,7 @@
                     </div>
                 </div>
                 <div class="mb-4 col-md-6">
-                    <div class="secting-heading">
+                    <div class="section-heading">
                         <h3 class="sub-title">About Us</h3>
                         <h2 class="section-title">{{ getSettingValue('about_title') }}</h2>
                         <div class="description-title">
@@ -72,7 +111,7 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-9 col-lg-11 col-md-12">
-                    <div class="text-center secting-heading">
+                    <div class="text-center section-heading">
                         <h3 class="sub-title secondary-c">Who we partner with</h3>
                         <h2 class="text-white section-title">{{ getSettingValue('reason_title') }}</h2>
                         <div class="description-title">
@@ -189,7 +228,7 @@
     <section class="service-area">
         <div class="service-wrapper">
             <div class="container">
-                <div class="text-center secting-heading">
+                <div class="text-center section-heading">
                     <h3 class="sub-title secondary-c">Services</h3>
                     <h2 class="text-white section-title">{{ getSettingValue('service_title') }}</h2>
                     <div class="description-title">
@@ -236,7 +275,7 @@
     <section class="home-video-wrapper position-relative">
         <div class="container">
             <div class="gap-2 video-btn d-flex justify-content-center align-items-center">
-                <img width="100%" height="auto" src="{{ asset('frontend') }}/assets/img/videoframe_30887.png" alt="">
+                <img width="100%" height="auto" src="{{ getSettingValue('video_thumbnail') ? asset('uploads').'/'.getSettingValue('video_thumbnail') : '' }}" alt="">
                 <a href="https://www.youtube.com/watch?v={{ getSettingValue('video_url') }}"
                     class="play-now lightbox-image position-absolute" tabindex="0">
                     <i class="fas fa-play"></i>
@@ -247,7 +286,7 @@
 
     <section class="pt-5 award-box-area">
         <div class="container">
-            <div class="text-center secting-heading">
+            <div class="text-center section-heading">
                 <h3 class="sub-title">Google/Trust Pilot Review</h3>
             </div>
             <div class="mb-5 row">
@@ -255,7 +294,7 @@
                     <div class="col-md-4">
                         <div class="award-box">
                             <img src="{{ asset($review->image) }}" alt="award">
-                            <a href="javascript:void(0)" class="award-title">{{ $review->review_title }}</a>
+                            <a href="{{ $review->review_link }}" target="_blank" class="award-title">{{ $review->review_title }}</a>
                         </div>
                     </div>
                 @endforeach
@@ -285,7 +324,7 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-9 col-lg-10 col-md-12">
-                    <div class="text-center secting-heading">
+                    <div class="text-center section-heading">
                         <h3 class="sub-title secondary-c">Our Case Studies</h3>
                         <h2 class="text-white section-title">{{ getSettingValue('case_study_title') }}</h2>
                         <div class="description-title">
@@ -343,14 +382,14 @@
 
     <section class="blog-area">
         <div class="container">
-            <div class="text-center secting-heading">
+            <div class="text-center section-heading">
                 <h3 class="sub-title secondary-c">Recent Blog</h3>
                 <h2 class="text-white section-title">{{ getSettingValue('blog_title') }}</h2>
             </div>
             <div class="mt-5 blog-row">
                 <div class="row">
                     @foreach ($blogs as $blog)
-                        <div class="mb-4 col-md-4">
+                        <div class="mb-4 col-lg-4 col-md-6 col-sm-6">
                             <div class="blog-item">
                                 <div class="blog-img">
                                     <a href="{{ route('blog.details', $blog->slug)}}">
@@ -367,8 +406,7 @@
                                         <a href="{{ route('blog.details', $blog->slug) }}">{{ $blog->title }}</a>
                                     </h3>
                                     <div class="blog-description-time">
-                                        <p><a href="javascript:void(0)">{{ $blog->created_at->format('M d, Y') }}
-                                            </a><span>&#8226;</span>{{ estimateReadingTime($blog->title) }} min read</p>
+                                        <p>{{ $blog->created_at->format('M d, Y') }}<span>&#8226;</span>{{ estimateReadingTime($blog->title) }} min read</p>
                                     </div>
                                 </div>
                             </div>
@@ -388,7 +426,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 ">
-                    <div class="text-center secting-heading">
+                    <div class="text-center section-heading">
                         <h3 class="sub-title">Testimonials</h3>
                         <h2 class="section-title">{{ getSettingValue('testimonial_title') }}</h2>
                     </div>
@@ -446,7 +484,7 @@
     <!-- Testimonial Section End -->
     <section class="faq-area">
         <div class="container">
-            <div class="text-center secting-heading">
+            <div class="text-center section-heading">
                 <h3 class="sub-title">Find Answers</h3>
                 <h2 class="section-title">{{ getSettingValue('faq_title') }}</h2>
             </div>
@@ -486,7 +524,7 @@
     </section>
     <section class="team-area">
         <div class="container">
-            <div class="secting-heading">
+            <div class="section-heading">
                 <h3 class="sub-title secondary-c">Our awesome team</h3>
                 <h2 class="text-white section-title">{{ getSettingValue('team_title') }}</h2>
             </div>

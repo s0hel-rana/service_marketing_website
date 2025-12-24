@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>GenZMarketing</title>
-    <meta name="keywords" content="Portfolio" />
-    <meta name="description" content="Portfolio" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    @yield('src-console')
+    <title>@yield('title')</title>
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+    <meta name="facebook-domain-verification" content="yp3zo9ztx0sein700orix6nh7o9tau" />
+    @yield('metas')
     <!-- FavIcon CSS -->
     <link rel="icon" href="{{ asset('frontend') }}/assets/img/favicon.png" type="image/gif" sizes="16x16">
     <!--Google Fonts CSS-->
@@ -31,8 +33,39 @@
     <!-- Main Style CSS  -->
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend') }}/assets/css/meanmenu.css">
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend') }}/assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="{{ asset('frontend') }}/assets/css/backtotop.css">
 
     <link rel="stylesheet" type="text/css" href="{{asset('vendor/cookie-consent/css/cookie-consent.css')}}">
+
+    <meta name="google-site-verification" content="04oh6PZgKIo3GuL9ePzVJ0fdl8CT0eANVixlRlHc5JY" />
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-NHHXKDJF');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NHHXKDJF"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1111398527858010');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1111398527858010&ev=PageView&noscript=1"
+    /></noscript>
 
     <style>
          /* Toast Notification Styling */
@@ -66,6 +99,12 @@
       </style>
 </head>
 <body>
+
+<div class="progress-wrap">
+    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+    <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" style="transition: stroke-dashoffset 10ms linear 0s; stroke-dasharray: 307.919px, 307.919px; stroke-dashoffset: 273.713px;"></path>
+    </svg>
+</div>
 
 <!-- sidebar area start -->
 <div class="sidebar__area">
@@ -153,6 +192,7 @@
 <script src="{{ asset('frontend') }}/assets/js/counterup.min.js"></script>
 <script src="{{ asset('frontend') }}/assets/js/jquery.meanmenu.min.js"></script>
 <script src="{{ asset('frontend') }}/assets/js/jquery.magnific-popup.min.js"></script>
+<script src="{{ asset('frontend') }}/assets/js/backtotop.js"></script>
 <!-- Custom JS Link -->
 <script src="{{ asset('frontend') }}/assets/js/custom.js"></script>
 <script>

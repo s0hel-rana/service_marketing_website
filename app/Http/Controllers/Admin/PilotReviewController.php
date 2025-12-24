@@ -52,6 +52,7 @@ class PilotReviewController extends Controller
         $validated = $request->validate([
             'review_title' => 'required',
             'image' => 'nullable',
+            'review_link' => 'nullable',
             'status' => 'required',
         ]);
         DB::beginTransaction();
@@ -107,6 +108,7 @@ class PilotReviewController extends Controller
         $validated = $request->validate([
             'review_title' => 'required',
             'image' => 'nullable',
+            'review_link' => 'nullable',
             'status' => 'required',
         ]);
 

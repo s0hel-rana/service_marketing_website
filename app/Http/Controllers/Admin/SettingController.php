@@ -46,6 +46,10 @@ class SettingController extends Controller
                 $image = $settings['ai_image'];
                 $value = getFileNameAfterImageUpload($image);
             }
+            if($key == 'video_thumbnail' && $request->hasFile('settings.video_thumbnail')){
+                $image = $settings['video_thumbnail'];
+                $value = getFileNameAfterImageUpload($image);
+            }
             storeValue($key, $value);
         }
         return redirect()->back()->withSuccess('Updated Successfully');

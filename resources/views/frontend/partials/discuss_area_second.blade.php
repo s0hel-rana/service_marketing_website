@@ -54,6 +54,7 @@
 
                     <form action="{{ route('project_book.submit') }}" method="post">
                         @csrf
+                        <input type="hidden" name="timezone" id="timezone">
                         <div class="row">
                             <div class="form-group col-lg-6 col-md-6 col-sm-12">
                                 <label for="name">Full Name</label>
@@ -137,4 +138,8 @@ document.querySelectorAll('.budget-select').forEach(button => {
 // Optional: preselect first budget button
 let firstBudgetBtn = document.querySelector('.budget-select');
 if(firstBudgetBtn) firstBudgetBtn.click();
+
+// Get timezone
+let timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+document.getElementById('timezone').value = timezone;
 </script>

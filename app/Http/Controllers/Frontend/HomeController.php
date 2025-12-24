@@ -7,7 +7,10 @@ use App\Models\ProjectBook;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use App\Mail\ProjectBookMail;
+use App\Models\PrivacyPolicy;
+use App\Models\TermsCondition;
 use App\Mail\PlanRequestSubmitted;
+use App\Mail\ProjectBookAdminMail;
 use App\Models\RecommendedService;
 use App\Models\CustomerServiceType;
 use App\Http\Controllers\Controller;
@@ -102,6 +105,7 @@ class HomeController extends Controller
             'type'     => 'nullable|string',
             'item_id'  => 'nullable|integer',
             'item_type'=> 'nullable|string',
+            'timezone' => 'nullable'
         ]);
 
          // ✅ Save to database
@@ -110,10 +114,10 @@ class HomeController extends Controller
         // ✅ Load relation (important for morphTo)
         $projectBook->load('item');
          // Send Email to Admin
-        Mail::to('admin@example.com')->send(new ProjectBookMail($projectBook));
+        Mail::to('marketing@genzmarketing.xyz')->cc('sajjad@timerni.com')->send(new ProjectBookAdminMail($projectBook));
 
         // Optional: also send a confirmation to the user
-        Mail::to($projectBook->email)->send(new ProjectBookMail($projectBook));
+        Mail::to($projectBook->email)->cc('sajjad@timerni.com')->send(new ProjectBookMail($projectBook));
 
         // ✅ Redirect with success
         return redirect()->back()->with('success', 'Project request submitted successfully!');
@@ -197,7 +201,7 @@ class HomeController extends Controller
         $packages = \App\Models\PackageSlider::where('status', 'active')->get();
         $recommendedServices = \App\Models\RecommendedService::where('status', 'active')->get();
         // Get all active service types with their active packages
-        $serviceTypes = CustomerServiceType::where('status', 1)
+        $customerServiceTypes = CustomerServiceType::where('status', 1)
             ->with(['packages' => function ($query) {
                 $query->where('status', 'active')
                     ->with(['featureHeadings' => function ($q) {
@@ -219,7 +223,7 @@ class HomeController extends Controller
             ->limit(3)
             ->get();
 
-        return view('frontend.package.index', compact('serviceTypes', 'featuredPackages', 'popularPackages', 'packages', 'recommendedServices'));
+        return view('frontend.package.index', compact('customerServiceTypes', 'featuredPackages', 'popularPackages', 'packages', 'recommendedServices'));
     }
 
     /**
@@ -252,5 +256,17 @@ class HomeController extends Controller
             'success' => true,
             'package' => $package
         ]);
+    }
+
+    public function termCondition()
+    {
+        $terms = TermsCondition::first();
+        return view('frontend.partials.term_condition', compact('terms'));
+    }
+
+    public function privacyPolicy()
+    {
+        $privacy = PrivacyPolicy::first();
+        return view('frontend.partials.privacy_policy', compact('privacy'));
     }
 }

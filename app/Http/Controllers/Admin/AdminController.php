@@ -6,6 +6,8 @@ use App\Models\Contact;
 use App\Models\Subscribe;
 use App\Models\ProjectBook;
 use Illuminate\Http\Request;
+use App\Models\PrivacyPolicy;
+use App\Models\TermsCondition;
 use App\Models\CalendarRequest;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
@@ -244,5 +246,39 @@ class AdminController extends Controller
             return redirect()->route('project_request_client');
         }
         return redirect()->route('project_request');
+    }
+
+    // privacy and policy
+
+    public function privacyAndPolicy()
+    {
+        $text = PrivacyPolicy::first(); #
+        return view('admin.extra.privacy_policy', compact('text'));
+    }
+
+    public function savePrivacyAndPolicy(Request $request)
+    {
+        $text = PrivacyPolicy::where('id', $request->id)->first();
+        $text->text = $request->text;
+        $text->save();
+
+        return redirect()->back()->with('success', "Successfully added privacy and policy");
+    }
+
+    // terms and condision
+
+    public function termsAndCondition()
+    {
+        $text = TermsCondition::first();
+        return view('admin.extra.terms_condition', compact('text'));
+    }
+
+    public function saveTermsAndCondition(Request $request)
+    {
+        $text = TermsCondition::where('id', $request->id)->first();
+        $text->text = $request->text;
+        $text->save();
+
+        return redirect()->back()->with('success', "Successfully added terms and condition");
     }
 }

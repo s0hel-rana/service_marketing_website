@@ -44,8 +44,8 @@ Route::get('/clear-cache', function () {
 
 Route::get('/', [App\Http\Controllers\Frontend\HomeController::class, 'index'])->name('home');
 Route::get('/about-us', [App\Http\Controllers\Frontend\HomeController::class, 'about'])->name('about');
-Route::get('/service-by-customers', [App\Http\Controllers\Frontend\HomeController::class, 'serviceCustomer'])->name('service-customers');
-Route::get('/customer-service/{slug}', [App\Http\Controllers\Frontend\HomeController::class, 'CustomerServiceDetails'])->name('customer.service.details');
+Route::get('/customer-profiles', [App\Http\Controllers\Frontend\HomeController::class, 'serviceCustomer'])->name('service-customers');
+Route::get('/customer-profiles/{slug}', [App\Http\Controllers\Frontend\HomeController::class, 'CustomerServiceDetails'])->name('customer.service.details');
 Route::get('/services', [App\Http\Controllers\Frontend\ServiceController::class, 'index'])->name('service');
 Route::get('/service-details/{slug}', [App\Http\Controllers\Frontend\ServiceController::class, 'details'])->name('service.details');
 // service search
@@ -76,6 +76,9 @@ Route::post('/project-booking', [App\Http\Controllers\Frontend\HomeController::c
 
 //subscribe
 Route::post('/subscribe/store', [App\Http\Controllers\Frontend\ContactController::class, 'subscribeStore'])->name('subscribe.store');
+
+Route::get('/privacy-policy', [App\Http\Controllers\Frontend\HomeController::class, 'privacyPolicy'])->name('frontend.privacy');
+Route::get('/terms-and-condition', [App\Http\Controllers\Frontend\HomeController::class, 'termCondition'])->name('frontend.terms');
 
 
 
@@ -170,6 +173,14 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
 
     Route::post('customer-services/update-sort-order', [CustomerServicesController::class, 'updateSortOrder'])
         ->name('customer-services.update-sort-order');
+
+        // privacy and policy
+        Route::get('/privacy-and-policy', [App\Http\Controllers\Admin\AdminController::class, 'privacyAndPolicy'])->name('admin.privacy.policy');
+        Route::post('/save/privacy-and-policy', [App\Http\Controllers\Admin\AdminController::class, 'savePrivacyAndPolicy'])->name('save.privacy.policy');
+
+        // terms and condition
+        Route::get('/terms-and-condition', [App\Http\Controllers\Admin\AdminController::class, 'termsAndCondition'])->name('admin.terms.condition');
+        Route::post('/save/terms-and-condition', [App\Http\Controllers\Admin\AdminController::class, 'saveTermsAndCondition'])->name('save.terms.condition');
 
 
     // Service Packages

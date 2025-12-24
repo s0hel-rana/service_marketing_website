@@ -31,7 +31,7 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-9 col-lg-10 col-md-12">
-                    <div class="text-center secting-heading">
+                    <div class="text-center section-heading">
                         <h3 class="sub-title secondary-c">Our Case Studies</h3>
                         <h2 class="text-white section-title">{{ getSettingValue('case_study_title') }}</h2>
                         <div class="description-title">
@@ -89,7 +89,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 ">
-                    <div class="text-center secting-heading">
+                    <div class="text-center section-heading">
                         <h3 class="sub-title">Testimonials</h3>
                         <h2 class="section-title">{{ getSettingValue('testimonial_title') }}</h2>
                     </div>

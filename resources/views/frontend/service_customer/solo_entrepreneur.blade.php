@@ -39,15 +39,15 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-9 col-lg-10 col-md-12">
-                    <div class="secting-heading text-center">
+                    <div class="text-center section-heading">
                         <h3 class="sub-title secondary-c">{{ $customerService->service->title }}</h3>
-                        <h2 class="section-title text-white">{{ $customerService->service->short_title }}</h2>
+                        <h2 class="text-white section-title">{{ $customerService->service->short_title }}</h2>
 
                     </div>
                 </div>
 
             </div>
-            <div class="row justify-content-center text-center">
+            <div class="text-center row justify-content-center">
                 <div class="col-md-9">
                     <div class="partner-de-img position-relative">
                         <img src="{{ asset($customerService->service->featured_image) }}" alt="partner">
@@ -57,8 +57,8 @@
                     </div>
                     <div class="partner-box-content mt-50">
                         <h3 class="text-white">{{ $customerService->service->main_title }}</h3>
-                        <h5 class=" text-white mb-3">{{ $customerService->service->main_sub_title }}</h5>
-                        <p class=" text-white mb-3">{{ $customerService->service->main_description }}</p>
+                        <h5 class="mb-3 text-white ">{{ $customerService->service->main_sub_title }}</h5>
+                        <p class="mb-3 text-white ">{{ $customerService->service->main_description }}</p>
                     </div>
                 </div>
 
@@ -71,28 +71,28 @@
             <img src="{{ asset($customerService->service->banner_image) }}" alt="partner">
         </div>
         <div class="container">
-            <div class="partner-box-content text-center mt-50">
-                <h5 class=" mb-3">{{ $customerService->service->banner_content }}</h5>
+            <div class="text-center partner-box-content mt-50">
+                <h5 class="mb-3 ">{{ $customerService->service->banner_content }}</h5>
             </div>
-            <div class="row justify-content-center text-center">
+            <div class="text-center row justify-content-center">
                 <div class="col-md-11">
                     <div class="partner-box-details">
                         <div class="row">
-                            <div class="col-md-4  mt-3">
+                            <div class="mt-3 col-md-4">
                                 <div class="partner-box-details-c ">
                                     <img src="{{ asset($customerService->service->icon1_image) }}" alt="partner_icon">
                                     <p class="mt-2">{{ $customerService->service->content1 }}</p>
                                 </div>
 
                             </div>
-                            <div class="col-md-4  mt-3">
+                            <div class="mt-3 col-md-4">
                                 <div class="partner-box-details-c ">
                                     <img src="{{ asset($customerService->service->icon2_image) }}" alt="partner_icon">
                                     <p class="mt-2">{{ $customerService->service->content2 }}</p>
                                 </div>
 
                             </div>
-                            <div class="col-md-4  mt-3">
+                            <div class="mt-3 col-md-4">
                                 <div class="partner-box-details-c ">
                                     <img src="{{ asset($customerService->service->icon3_image) }}" alt="partner_icon">
                                     <p class="mt-2">{{ $customerService->service->content3 }}</p>
@@ -113,7 +113,7 @@
                 <h5 class="mb-3">{{ $customerService->service->banner_sub_title }}</h5>
                 <p class="mb-3">{{ $customerService->service->banner_description }}</p>
             </div>
-            <div class="partner-process-img  mt-4">
+            <div class="mt-4 partner-process-img">
                 <img src="{{ asset($customerService->service->last_image) }}" alt="partner4">
             </div>
         </div>
@@ -121,7 +121,7 @@
     <section class="pt-5 pb-5 package-area">
         <div class="container">
             <div class="col-md-12">
-                <div class="text-center secting-heading">
+                <div class="text-center section-heading">
                     <h3 class="sub-title">Package</h3>
                     <h2 class="section-title">Pick the perfect plan
                     </h2>
@@ -139,7 +139,7 @@
                         <img src="{{ asset($customerService->service->package_image) }}" alt="package">
                     </div>
                     <div class="package-des">
-                        <div class="package-des-heading mt-4 mb-">
+                        <div class="mt-4 package-des-heading mb-">
                             <h5>{{ $customerService->service->package_title }}</h5>
                             <p>{!! $customerService->service->package_description !!}</p>
                         </div>
@@ -192,7 +192,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 ">
-                    <div class="text-center secting-heading">
+                    <div class="text-center section-heading">
                         <h3 class="sub-title">Testimonials</h3>
                         <h2 class="section-title">{{ getSettingValue('testimonial_title') }}</h2>
                     </div>

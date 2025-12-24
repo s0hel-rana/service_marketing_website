@@ -29,7 +29,7 @@
                     <h2 class="title">Book A Calendar</h2>
                 </div>
                 <div class="calender-carousel owl-carousel">
-                    @foreach ($books as $book)
+                    {{-- @foreach ($books as $book)
                         <div class="p-3 rounded calender-item p-xl-4">
                             <i class="mb-3 fa fa-quote-left fa-2x"></i>
                             <p>{{ $book->description }}</p>
@@ -51,6 +51,30 @@
                                 </div>
                             </div>
                         </div>
+                    @endforeach --}}
+
+                    @foreach ($books as $book)
+                        <div class="p-3 rounded calender-item p-xl-4">
+                            <i class="mb-1 fa fa-quote-left fa-2x"></i>
+
+                            <div class="text-center book-calendar-flex">
+
+                               <img src="{{ asset($book->image) }}" class="img-fluid rounded-circle d-inline-block" loading="lazy" alt="{{ $book->name }}">
+                                <div class="my-2">
+                                    <h6 class="mb-1">{{ \Illuminate\Support\Str::limit($book->name, 18, '...') }}</h6>
+                                    <small>{{ $book->designation }}</small>
+                                </div>
+                                <p class="py-2">{{ $book->description }}</p>
+                                 <div class="text-center book-c-btn">
+                                    <a href="javascript:void(0);"
+                                        class="default-btn open-calendar-modal"
+                                        data-id="{{ $book->id }}"
+                                        data-name="{{ $book->name }}">
+                                        <span>Let's Talk</span> <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
                     @endforeach
                 </div>
             </div>
@@ -58,7 +82,7 @@
 
         <!-- Contact Info & Form -->
         <div class="container">
-            <div class="mb-5 text-center secting-heading">
+            <div class="mb-5 text-center section-heading">
                 <h3 class="sub-title">Need any help?</h3>
                 <h2 class="section-title">Get in touch with us</h2>
             </div>
@@ -96,7 +120,7 @@
 
         <!-- Partners & Map -->
         <div class="marquee-wrapper">
-            <div class="mb-4 text-center secting-heading">
+            <div class="mb-4 text-center section-heading">
                 <h3 class="sub-title">Companies we worked with</h3>
             </div>
             <div class="marquee-wrapper-linear">

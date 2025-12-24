@@ -49,7 +49,7 @@
                                         </div>
                                     </div>
                                     <div class="p-3 bg-light">
-                                        <h5 class="p-2 text-center text-white bg-primary">Service By Customer Section</h5>
+                                        <h5 class="p-2 text-center text-white bg-primary">Customer Profiles Section</h5>
                                     </div>
                                     {{-- <div class="col-md-6">
                                         <div class="mb-3">
@@ -60,13 +60,13 @@
                                     </div> --}}
                                     <div class="col-md-6">
                                         <div class="mb-3">
-                                            <label class="form-label" for="service_page_by_customer_title">Service By Customer Title</label>
+                                            <label class="form-label" for="service_page_by_customer_title">Customer Profiles Title</label>
                                             <input type="text" id="service_page_by_customer_title" class="form-control" name="settings[service_page_by_customer_title]" value="{{ getSettingValue('service_page_by_customer_title') }}">
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="mb-3">
-                                            <label class="form-label" for="service_page_by_customer_content">Service By Customer Content</label>
+                                            <label class="form-label" for="service_page_by_customer_content">Customer Profiles Content</label>
                                             <input type="text" id="service_page_by_customer_content" class="form-control" name="settings[service_page_by_customer_content]" value="{{ getSettingValue('service_page_by_customer_content') }}">
                                         </div>
                                     </div>

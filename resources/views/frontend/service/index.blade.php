@@ -31,7 +31,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-8">
-                    <div class="secting-heading">
+                    <div class="section-heading">
                         <h3 class="sub-title">Services</h3>
                         <h2 class="section-title">{{ getSettingValue('service_page_main_title') }}</h2>
                     </div>
@@ -77,7 +77,7 @@
                             <div class="mt-5 work-wrapper">
                                 <div class="row align-items-center">
                                     @foreach($category->services as $service)
-                                        <div class="col-md-4">
+                                        <div class="col-xl-4 col-lg-6 col-md-6">
                                             <div class="work-description {{ $loop->index % 2 == 1 ? 'mt_80' : '' }}">
                                                 <a href="{{ route('service.details', $service->slug) }}" class="work-item">
                                                     <div class="work-item-img">
@@ -107,7 +107,7 @@
 
     <section class="pt-0 faq-area">
         <div class="container">
-            <div class="text-center secting-heading">
+            <div class="text-center section-heading">
                 <h3 class="sub-title">Find Answers</h3>
                 <h2 class="section-title">{{ getSettingValue('faq_title') }}</h2>
             </div>

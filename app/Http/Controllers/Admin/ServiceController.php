@@ -19,7 +19,7 @@ class ServiceController extends Controller
     public function index()
     {
         if (\request()->ajax()) {
-            $services = Service::latest();
+            $services = Service::with('category')->latest();
             return DataTables::of($services)
                 ->addIndexColumn()
                 ->editColumn('subtitle', function ($row) {

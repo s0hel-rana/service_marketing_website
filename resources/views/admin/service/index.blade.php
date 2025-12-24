@@ -24,7 +24,7 @@
             </div>
             <!--end breadcrumb-->
             <hr/>
-            <div class="col-lg-12">
+            <div class="mt-4 col-lg-12">
                 <div class="card">
                     <div class="card-body">
                         <div class="table-responsive">
@@ -65,6 +65,11 @@
                     searchable: false,
                     orderable: false
                 },
+                    {
+                        data: "category.name",
+                        title: "Category",
+                        searchable: true
+                    },
                     {
                         data: "title",
                         title: "Title",

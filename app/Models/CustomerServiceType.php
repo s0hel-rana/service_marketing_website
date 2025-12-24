@@ -2,8 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\ProjectBook;
+use App\Models\CustomerService;
+use App\Models\CustomerServicePackage;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class CustomerServiceType extends Model
 {
@@ -77,5 +80,10 @@ class CustomerServiceType extends Model
             ->where('status', 'active')
             ->get()
             ->groupBy('package_tier');
+    }
+
+    public function projectBooks()
+    {
+        return $this->morphMany(ProjectBook::class, 'item');
     }
 }

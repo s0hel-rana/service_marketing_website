@@ -37,7 +37,7 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-9 col-lg-10 col-md-12">
-                    <div class="secting-heading">
+                    <div class="section-heading">
                         {{-- <h3 class="sub-title">Case</h3> --}}
                         <h2 class="text-center text-white section-title">{{ $caseStudy->title }}</h2>
                     </div>
@@ -67,7 +67,7 @@
         <div class="container">
             <div class="text-center row justify-content-center">
                 <div class="col-xl-9 col-lg-10 col-md-12">
-                    <div class="secting-heading">
+                    <div class="section-heading">
                         <h3 class="sub-title">Achievements and Timeline</h3>
                         <h2 class="section-title">We're not just about design</h2>
                         <div class="description-title">
@@ -161,7 +161,7 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-9 col-lg-10 col-md-12">
-                    <div class="secting-heading">
+                    <div class="section-heading">
                         <h3 class="sub-title">About Us</h3>
                         <h2 class="section-title">We're not just about design</h2>
                     </div>
@@ -230,7 +230,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 ">
-                    <div class="text-center secting-heading">
+                    <div class="text-center section-heading">
                         <h3 class="sub-title">Testimonials</h3>
                         <h2 class="section-title">{{ getSettingValue('testimonial_title') }}</h2>
                     </div>
@@ -287,7 +287,7 @@
     <!-- Testimonial Section End -->
      <section class="faq-area">
         <div class="container">
-            <div class="text-center secting-heading">
+            <div class="text-center section-heading">
                 <h3 class="sub-title">Find Answers</h3>
                 <h2 class="section-title">{{ getSettingValue('faq_title') }}</h2>
             </div>

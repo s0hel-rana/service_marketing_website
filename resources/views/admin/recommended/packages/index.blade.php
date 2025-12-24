@@ -25,7 +25,7 @@
         <div class="card">
             <div class="card-body">
                 <!-- Filters -->
-                <div class="row mb-3">
+                <div class="mb-3 row">
                     <div class="col-md-3">
                         <label class="form-label">Filter by Status</label>
                         <select id="filter-status" class="form-select">
@@ -45,7 +45,7 @@
                     </div>
                     <div class="col-md-6 text-end">
                         <label class="form-label d-block">&nbsp;</label>
-                        <button type="button" class="btn btn-danger" id="bulk-delete-btn" style="display:none;">
+                        <button type="button" class="btn btn-danger bg-danger" id="bulk-delete-btn" style="display:none;">
                             <i class="bx bx-trash me-1"></i>Delete Selected
                         </button>
                     </div>

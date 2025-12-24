@@ -44,7 +44,7 @@ $(document).ready(function($) {
     });
 
 
-    
+
     $(window).on('scroll', function() {
         var scroll = $(window).scrollTop();
         if (scroll < 245) {
@@ -65,11 +65,11 @@ $(document).ready(function($) {
           patterns: {
             youtube: {
               index: 'youtube.com/',
-      
+
               id: 'v=',
-              src: 'http://www.youtube.com/embed/%id%?autoplay=1'
+              src: 'https://www.youtube.com/embed/%id%?autoplay=1'
             }
-      
+
           },
           srcAction: 'iframe_src',
         }
@@ -85,7 +85,7 @@ $(document).ready(function($) {
         active: true,
         smartSpeed: 1000,
     });
-    
+
 
     // Testimonials carousel
     $(".testimonial-carousel").owlCarousel({
@@ -162,13 +162,29 @@ $(document).ready(function($) {
                 slidesToScroll: 1,
                 variableWidth: false
               }
+            },
+            {
+              breakpoint: 480,
+              settings: {
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                variableWidth: false
+              }
+            },
+            {
+              breakpoint: 375,
+              settings: {
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                variableWidth: false
+              }
             }
           ]
-        
+
       });
       const items = document.querySelectorAll(".timeline-item");
       const progressBar = document.getElementById("progress");
-    
+
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -179,7 +195,7 @@ $(document).ready(function($) {
           }
         });
       }, { threshold: 0.3 });
-    
+
       items.forEach(item => observer.observe(item));
       // Testimonial carousel
       $(".case-win-slider").owlCarousel({

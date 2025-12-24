@@ -55,6 +55,13 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="review_link" class="form-label">Review Link</label>
+                                            <input type="text" name="review_link" value="{{ old('review_link', $review->review_link ?? '') }}" class="form-control" id="review_link"
+                                                placeholder="Enter Review Link">
+                                        </div>
+                                    </div>
 
                                     <div class="col-md-6">
                                         <div class="mb-3">

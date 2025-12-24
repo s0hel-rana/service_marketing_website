@@ -36,7 +36,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-12">
-                    <div class="secting-heading">
+                    <div class="section-heading">
                         <h2 class="section-title">{{ $service_detail->title ?? '' }}</h2>
                     </div>
 
@@ -175,7 +175,7 @@
 
     <section class="faq-area">
         <div class="container">
-            <div class="text-center secting-heading">
+            <div class="text-center section-heading">
                 <h3 class="sub-title">Find Answers</h3>
                 <h2 class="section-title">{{ getSettingValue('faq_title') }}</h2>
             </div>

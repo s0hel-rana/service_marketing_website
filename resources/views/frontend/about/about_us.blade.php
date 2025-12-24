@@ -39,7 +39,7 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="mb-4 col-md-7">
-                    <div class="secting-heading">
+                    <div class="section-heading">
                         <h2 class="section-title">{{ getSettingValue('about_team_title') }}</h2>
                     </div>
                     {{-- {!! getSettingValue('about_team_content') !!} --}}
@@ -64,7 +64,7 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="pb-4 col-md-7">
-                <div class="secting-heading">
+                <div class="section-heading">
                     <h3 class="sub-title secondary-c">What our customers say</h3>
                     <h2 class="text-white section-title">{{ getSettingValue('customer_say_title') }}</h2>
                     <div class="customer-title">
@@ -94,7 +94,7 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="text-center col-xl-9 col-lg-11 col-md-12">
-                <div class="secting-heading">
+                <div class="section-heading">
                     <h3 class="sub-title">Our story</h3>
                     <h2 class="section-title">{{ getSettingValue('story_title') }}</h2>
                 </div>
@@ -118,7 +118,7 @@
    </section>
    <section class="team-area">
     <div class="container">
-        <div class="secting-heading">
+        <div class="section-heading">
             <h3 class="sub-title secondary-c">Our awesome team</h3>
             <h2 class="text-white section-title">{{ getSettingValue('team_title') }}</h2>
         </div>
@@ -132,7 +132,7 @@
     <section class="home-video-wrapper ">
         <div class="container">
             <div class="gap-2 video-btn d-flex justify-content-center align-items-center">
-                <img width="100%" height="auto" src="{{ asset('frontend') }}/assets/img/videoframe_30887.png" alt="">
+                <img width="100%" height="auto" src="{{ getSettingValue('video_thumbnail') ? asset('uploads').'/'.getSettingValue('video_thumbnail') : '' }}" alt="">
                 <a href="https://www.youtube.com/watch?v={{ getSettingValue('video_url') }}"
                     class="play-now lightbox-image position-absolute" tabindex="0">
                     <i class="fas fa-play"></i>
@@ -142,7 +142,7 @@
     </section>
     <section class="join-team">
         <div class="container">
-            <div class="secting-heading">
+            <div class="section-heading">
                 <h2 class="section-title">Want to Be a Part of Us?</h2>
                 <p>We are a growing company constantly looking for skilled and passionate people to work with. You can join us to be part of our happy Monk family. </p>
                 <div class="mt-3">
@@ -154,7 +154,7 @@
     <!-- Testimonial Section End -->
     <section class="faq-area">
         <div class="container">
-            <div class="text-center secting-heading">
+            <div class="text-center section-heading">
                 <h3 class="sub-title">Find Answers</h3>
                 <h2 class="section-title">{{ getSettingValue('faq_title') }}</h2>
             </div>
@@ -195,6 +195,11 @@
     <section class="discuss-area">
         @include('frontend.partials.discuss_area')
     </section>
+
+    <div class="d-none">
+        <img src="{{ asset('assets/images/genz_white_log.png') }}" alt="logo">
+        <img src="{{ asset('assets/images/Tri_logo.png') }}" alt="logo">
+    </div>
 @endsection
 
 @push('scripts')

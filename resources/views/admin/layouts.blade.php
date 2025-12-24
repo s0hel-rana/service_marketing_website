@@ -373,7 +373,7 @@
 								<form method="POST" action="{{ route('logout') }}">
 									@csrf
 								<a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault();
-													this.closest('form').submit();"><i class='bx bx-log-out-circle'></i><span>log out</span></a>
+													this.closest('form').submit();"><i class='bx bx-log-out-circle'></i><span>Log out</span></a>
 							</form>
 							</li>
 						</ul>

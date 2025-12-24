@@ -32,7 +32,7 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-9 col-lg-10 col-md-12">
-                    <div class="secting-heading">
+                    <div class="section-heading">
                         <h3 class="sub-title">Partners Outcomes</h3>
                         <h2 class="section-title">{{ getSettingValue('partner_outcome_title') }}</h2>
                     </div>
@@ -42,7 +42,7 @@
                 @foreach ($partnerOvercomes as $partnerOvercome )
                     <a href="javascript:void(0);" class="case-win-item">
                     <div class="row align-items-center">
-                        <div class="col-lg-5 col-md-6">
+                        <div class="col-lg-6 col-md-6">
                             <div class="work-description">
                                 <div class="item">
                                     {{ $partnerOvercome->company }}
@@ -83,7 +83,7 @@
                                 </div>
                           </div>
                         </div>
-                        <div class="offset-lg-2 col-lg-5 col-md-6">
+                        <div class="offset-lg-1 col-lg-5 col-md-6">
                             <div class="case-win-img">
                                 <img src="{{ asset($partnerOvercome->image) }}" alt="case">
                             </div>
@@ -100,7 +100,7 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-9 col-lg-10 col-md-12">
-                    <div class="text-center secting-heading">
+                    <div class="text-center section-heading">
                         <h3 class="sub-title secondary-c">Our Case Studies</h3>
                         <h2 class="text-white section-title">{{ getSettingValue('case_study_title') }}</h2>
                         <div class="description-title">
@@ -122,7 +122,7 @@
 
                         {{-- add flex-md-row-reverse when even to swap columns on md+ --}}
                         <div class="row align-items-center {{ $isEven ? 'flex-md-row-reverse' : '' }} mb-4">
-                            <div class="col-md-5 {{ $isEven ? 'ps-md-5' : 'pe-md-5' }}">
+                            <div class="col-xl-5 col-lg-6 {{ $isEven ? 'ps-md-5' : 'pe-md-5' }}">
                                 <div class="work-description">
                                     <a href="{{ route('case-study.details', $casestudy->slug) }}">
                                         <div class="item">{{ $category->name }}</div>
@@ -135,7 +135,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-7" style="margin-top: 2.5rem">
+                            <div class="col-xl-7 col-lg-6" style="margin-top: 2.5rem">
                                 <a href="{{ route('case-study.details', $casestudy->slug) }}" class="work-item">
                                     <div class="work-item-img">
                                         <img src="{{ asset($casestudy->image ?? 'frontend/assets/img/default.png') }}" alt="{{ $casestudy->title }}" class="img-fluid">
@@ -157,7 +157,7 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-9 col-lg-11 col-md-12">
-                    <div class="text-center secting-heading">
+                    <div class="text-center section-heading">
                         <h3 class="text-white sub-title secondary">Why Choose Us</h3>
                         <h2 class="text-white section-title">{{ getSettingValue('service_reason_title') }}</h2>
                         <div class="description-title">
@@ -255,7 +255,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 ">
-                    <div class="text-center secting-heading">
+                    <div class="text-center section-heading">
                         <h3 class="sub-title">Testimonials</h3>
                         <h2 class="section-title">{{ getSettingValue('testimonial_title') }}</h2>
                     </div>
@@ -312,7 +312,7 @@
     <!-- Testimonial Section End -->
     <section class="faq-area">
         <div class="container">
-            <div class="text-center secting-heading">
+            <div class="text-center section-heading">
                 <h3 class="sub-title">Find Answers</h3>
                 <h2 class="section-title">{{ getSettingValue('faq_title') }}</h2>
             </div>

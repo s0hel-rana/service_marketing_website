@@ -1,5 +1,5 @@
 @foreach ($blogs as $blog)
-    <div class="mb-4 col-md-4">
+    <div class="mb-4 col-lg-4 col-md-6 col-sm-6">
         <div class="blog-item">
             <div class="blog-img">
                 <a href="{{ route('blog.details', $blog->slug) }}">

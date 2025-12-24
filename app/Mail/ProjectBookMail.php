@@ -29,7 +29,7 @@ class ProjectBookMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Project Book Mail',
+            subject: 'Confirmation Email',
         );
     }
 
@@ -55,7 +55,7 @@ class ProjectBookMail extends Mailable
 
     public function build()
     {
-        return $this->subject('New Project Booking Request')
+        return $this->subject('Confirmation Email')
                     ->view('emails.project_book')
                     ->with([
                         'data' => $this->data,

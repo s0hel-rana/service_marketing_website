@@ -231,7 +231,15 @@
                                     <div class="p-3 bg-info">
                                         <h5 class="text-center">Video Section</h5>
                                     </div>
-                                    <div class="col-md-12">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="video_thumbnail" class="form-label">Video Thumbnail</label>
+                                            <input type="file" id="video_thumbnail_baseImage" onchange="fileImageCrop(this)" class="form-control" data-size="1920x1080" data-ratio="19.2/10.8" name="settings[video_thumbnail]">
+                                            <p class="text-danger">Image size should be "320x287"</p>
+                                            <img id="preview_video_thumbnail" src="{{ getSettingValue('video_thumbnail') ? asset('uploads').'/'.getSettingValue('video_thumbnail') : '' }}" class="mt-2" style="max-width: 100px;">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
                                         <div class="mb-3">
                                             <label for="video_url" class="form-label">Video ID</label>
                                             <input type="text" name="settings[video_url]" value="{{ getSettingValue('video_url') }}" class="form-control" id="title"

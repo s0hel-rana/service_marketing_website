@@ -15,15 +15,27 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased text-gray-900">
-        <div class="flex flex-col items-center min-h-screen pt-6 bg-gray-100 sm:justify-center sm:pt-0">
-            <div>
-                <a href="/">
-                    <img width="320" height="100" src="{{ getSettingValue('web_logo') ? asset('uploads').'/'.getSettingValue('web_logo') : 'No Image' }}" alt="">
-                </a>
-            </div>
+        <div class="flex items-center justify-center min-h-screen px-4 bg-gray-100">
+            <div class="grid items-center w-full max-w-6xl grid-cols-1 gap-8 md:grid-cols-2">
+                <!-- LEFT SIDE -->
+                <div class="flex justify-center md:justify-start">
+                    <img src="{{ asset('assets/images/icons/tri.png') }}" alt="">
+                </div>
 
-            <div class="w-full px-6 py-4 mt-6 overflow-hidden bg-white shadow-md sm:max-w-md dark:bg-gray-800 sm:rounded-lg">
-                {{ $slot }}
+                <!-- RIGHT SIDE -->
+                <div class="flex flex-col items-center md:items-start">
+                    <a href="/" class="mb-6">
+                        <img
+                            width="320"
+                            height="100"
+                            src="{{ getSettingValue('web_logo') ? asset('uploads').'/'.getSettingValue('web_logo') : 'No Image' }}"
+                            alt=""
+                        >
+                    </a>
+                    <div class="w-full px-6 py-4 bg-white shadow-md sm:max-w-md dark:bg-gray-800 sm:rounded-lg">
+                        {{ $slot }}
+                    </div>
+                </div>
             </div>
         </div>
     </body>

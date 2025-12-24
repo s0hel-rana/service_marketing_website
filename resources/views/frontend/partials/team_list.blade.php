@@ -4,7 +4,7 @@
     }
 </style>
 @foreach($teams as $team)
-    <div class="mb-5 col-md-4">
+    <div class="mb-5 col-md-4 col-sm-6">
         <div class="team-profile {{ $loop->iteration == 2 ? 'mar-m-20' : '' }}">
             <img src="{{ asset($team->image ?? 'frontend/assets/img/about/default.png') }}" alt="{{ $team->name }}">
             <div class="mt-4 text-center team-info">

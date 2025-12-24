@@ -5,7 +5,7 @@
                 <div class="col-lg-5 col-md-6">
                     <h3>Let Get Stared With Us. Call Us Now!</h3>
                 </div>
-                <div class="col-lg-5 offset-lg-1 col-md-6">
+                <div class="offset-lg-1 col-lg-6 col-md-6">
                     <div class="toll-free ">
                         <div class="head-icon"> <i class="fas fa-headphones-alt"></i></div>
                        <div class="toll-contact">
@@ -55,14 +55,14 @@
                     <div class="footer-link">
                         <div class="footer-desctiption ">
                             <h3 class="footer-title">
-                                Services
+                                Quick Links
                             </h3>
                             <ul>
                                 <li><a href="{{ route('home') }}">Home</a></li>
-                                <li><a href="{{ route('about') }}"> About</a></li>
-                                <li><a href="javascript:void(0)"> Service by Customer</a></li>
-                                <li><a href="{{ route('service') }}"> Service</a></li>
-                                <li><a href="{{ route('package') }}"> Package</a></li>
+                                <li><a href="{{ route('about') }}"> About Us</a></li>
+                                <li><a href="{{ route('service-customers') }}"> Customer Profiles</a></li>
+                                <li><a href="{{ route('service') }}"> Services</a></li>
+                                <li><a href="{{ route('package') }}"> Packages</a></li>
                             </ul>
                         </div>
                     </div>
@@ -77,8 +77,8 @@
                                 <li><a href="{{ route('case-study') }}"> Case Studies</a></li>
                                 <li><a href="{{ route('blog') }}"> Blog</a></li>
                                 <li><a href="{{ route('contact') }}"> Contact</a></li>
-                                {{-- <li><a href="javascript:void(0)"> Career</a></li>
-                                <li><a href="javascript:void(0)"> Branding</a></li> --}}
+                                <li><a href="{{ route('frontend.privacy')}}"> Privacy & Policy</a></li>
+                                <li><a href="{{ route('frontend.terms')}}"> Terms & Conditions</a></li>
                             </ul>
                         </div>
                     </div>

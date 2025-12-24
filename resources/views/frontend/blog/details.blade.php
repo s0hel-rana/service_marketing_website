@@ -43,7 +43,7 @@
                                 <a href="javascript:void(0)">{{ $row }}</a>
                             @endforeach
                         </div>
-                        <div class="secting-heading">
+                        <div class="section-heading">
                             <h2 class="section-title">{{ $blog_detail->details_title }}</h2>
                             <div class="blog-description-time">
                                 <p><a href="javascript:void(0)">{{ $blog_detail->created_at->format('M d, Y') }}
@@ -113,7 +113,7 @@
 
     <section class="blog-area">
         <div class="container">
-            <div class="text-center secting-heading">
+            <div class="text-center section-heading">
                 <h3 class="sub-title secondary-c">Recent Blog</h3>
                 <h2 class="text-white section-title">Read updated journal</h2>
             </div>
@@ -156,7 +156,7 @@
 
     <section class="faq-area">
         <div class="container">
-            <div class="text-center secting-heading">
+            <div class="text-center section-heading">
                 <h3 class="sub-title">Find Answers</h3>
                 <h2 class="section-title">{{ getSettingValue('faq_title') }}</h2>
             </div>

@@ -157,7 +157,7 @@
             <a href="{{ route('book-calendars.index') }}">
                 <div class="parent-icon"><i class="bx bx-file"></i>
                 </div>
-                <div class="menu-title">Book Calendar</div>
+                <div class="menu-title">Calendar Integration</div>
             </a>
         </li>
         <li>
@@ -186,6 +186,20 @@
                 <div class="parent-icon"><i class="bx bx-calendar"></i>
                 </div>
                 <div class="menu-title">Calendar Request</div>
+            </a>
+        </li>
+        <li>
+            <a href="{{ route('admin.terms.condition') }}">
+                <div class="parent-icon"><i class="bx bx-mail-send"></i>
+                </div>
+                <div class="menu-title">Terms & Conditions</div>
+            </a>
+        </li>
+        <li>
+            <a href="{{ route('admin.privacy.policy') }}">
+                <div class="parent-icon"><i class="bx bx-mail-send"></i>
+                </div>
+                <div class="menu-title">Privacy Policy</div>
             </a>
         </li>
         <li>
